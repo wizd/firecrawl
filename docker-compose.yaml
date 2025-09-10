@@ -16,9 +16,8 @@ x-common-service: &common-service
     - "host.docker.internal:host-gateway"
 
 x-common-env: &common-env
-  REDIS_PASSWORD: ${REDIS_PASSWORD:-"aabbcc"}
-  REDIS_URL: ${REDIS_URL:-redis://:${REDIS_PASSWORD}@redis:6379}
-  REDIS_RATE_LIMIT_URL: ${REDIS_URL:-redis://:${REDIS_PASSWORD}@redis:6379}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+  REDIS_RATE_LIMIT_URL: ${REDIS_URL:-redis://redis:6379}
   PLAYWRIGHT_MICROSERVICE_URL: ${PLAYWRIGHT_MICROSERVICE_URL:-http://playwright-service:3000/scrape}
   NUQ_DATABASE_URL: postgres://postgres:postgres@nuq-postgres:5432/postgres
   USE_DB_AUTHENTICATION: ${USE_DB_AUTHENTICATION}
@@ -86,7 +85,7 @@ services:
 
     networks:
       - backend
-    command: redis-server --bind 0.0.0.0 --requirepass ${REDIS_PASSWORD}
+    command: redis-server --bind 0.0.0.0
   
   nuq-postgres:
     build: apps/nuq-postgres
